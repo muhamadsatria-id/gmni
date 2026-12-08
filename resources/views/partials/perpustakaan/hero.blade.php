@@ -1,0 +1,86 @@
+@php
+    $kategoriList = $kategoriList ?? collect();
+    $search = $search ?? '';
+    $kategoriSlug = $kategoriSlug ?? '';
+    $totalPublished = $totalPublished ?? 0;
+    $filteredTotal = $filteredTotal ?? 0;
+    $hasFilters = $hasFilters ?? false;
+    $resultCount = $hasFilters ? $filteredTotal : $totalPublished;
+@endphp
+
+<section class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-gutter-md flex flex-col gap-gutter-lg">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:items-end">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface uppercase tracking-tight">
+                Perpustakaan Digital<br class="hidden sm:block"> DPC GMNI Sukabumi Raya
+            </h1>
+            <p class="font-body text-body-md text-on-surface-muted max-w-xl">
+                Katalog bacaan, kajian, dan dokumen publik DPC GMNI Sukabumi Raya. Gunakan pencarian atau filter kategori untuk menemukan koleksi.
+            </p>
+        </div>
+
+        <div class="lg:col-span-4 flex lg:justify-end">
+            <div class="bg-surface border border-line rounded-md px-gutter-md py-gutter-sm w-full sm:w-auto sm:min-w-48">
+                <p class="font-headline text-headline-md text-on-surface tabular-nums">{{ number_format($resultCount, 0, ',', '.') }}</p>
+                <p class="font-body text-body-sm text-on-surface-muted">{{ $hasFilters ? 'koleksi ditemukan' : 'koleksi dipublikasikan' }}</p>
+                @if ($hasFilters)
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">dari {{ number_format($totalPublished, 0, ',', '.') }}</p>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    <form method="GET" action="{{ route('perpustakaan.index') }}" class="bg-brand text-on-primary-fixed rounded-md px-gutter-md flex items-center gap-gutter-sm min-h-14" role="search">
+        @if ($kategoriSlug !== '')
+            <input type="hidden" name="kategori" value="{{ $kategoriSlug }}">
+        @endif
+
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        <label for="perpustakaan-search" class="sr-only">Cari koleksi</label>
+        <input
+            id="perpustakaan-search"
+            type="search"
+            name="q"
+            value="{{ $search }}"
+            placeholder="Cari judul, penulis, atau kata kunci..."
+            class="min-w-0 flex-1 bg-transparent border-0 p-0 font-body text-body-md text-on-primary-fixed placeholder:text-ink/60 focus:ring-0"
+        >
+        <button type="submit" class="sr-only">Cari</button>
+
+        @if ($hasFilters)
+            <a href="{{ route('perpustakaan.index') }}" class="inline-flex items-center justify-center min-h-11 rounded bg-surface-dark px-gutter-sm font-label text-label-md text-on-surface-dark hover:bg-ink-soft transition-colors duration-state-change">Reset</a>
+        @endif
+    </form>
+
+    @if ($kategoriList->isNotEmpty())
+        <div class="flex flex-wrap items-center gap-gutter-xs" aria-label="Filter kategori karya">
+            <a
+                href="{{ route('perpustakaan.index', array_filter(['q' => $search])) }}"
+                @if ($kategoriSlug === '') aria-current="true" @endif
+                @class([
+                    'inline-flex items-center min-h-11 rounded-full border px-gutter-sm font-body text-body-sm transition-colors duration-state-change',
+                    'border-brand bg-brand text-on-primary-fixed' => $kategoriSlug === '',
+                    'border-line bg-surface text-on-surface hover:border-ink' => $kategoriSlug !== '',
+                ])
+            >
+                Semua koleksi
+                <span class="ml-gutter-xs tabular-nums">({{ number_format($totalPublished, 0, ',', '.') }})</span>
+            </a>
+
+            @foreach ($kategoriList as $kategori)
+                <a
+                    href="{{ route('perpustakaan.index', array_filter(['q' => $search, 'kategori' => $kategori->slug])) }}"
+                    @if ($kategoriSlug === $kategori->slug) aria-current="true" @endif
+                    @class([
+                        'inline-flex items-center min-h-11 rounded-full border px-gutter-sm font-body text-body-sm transition-colors duration-state-change',
+                        'border-brand bg-brand text-on-primary-fixed' => $kategoriSlug === $kategori->slug,
+                        'border-line bg-surface text-on-surface hover:border-ink' => $kategoriSlug !== $kategori->slug,
+                    ])
+                >
+                    {{ $kategori->nama }}
+                    <span class="ml-gutter-xs tabular-nums">({{ number_format($kategori->karya_count, 0, ',', '.') }})</span>
+                </a>
+            @endforeach
+        </div>
+    @endif
+</section>

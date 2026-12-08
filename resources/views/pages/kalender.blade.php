@@ -1,7 +1,11 @@
 @extends('layout.app')
 
-@section('title', 'DPC GMNI Sukabumi Raya')
+@section('title', 'Kalender | ' . ($pengaturan?->nama_situs ?? 'DPC GMNI Sukabumi Raya'))
+@section('description', 'Kalender agenda dan kegiatan DPC GMNI Sukabumi Raya.')
 
 @section('content')
-    @include('partials.source.source-kalender-konten')
+    <div id="kalender">
+        @include('partials.kalender.hero')
+        @include('partials.kalender.roadmap')
+    </div>
 @endsection

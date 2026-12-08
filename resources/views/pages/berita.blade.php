@@ -1,7 +1,11 @@
 @extends('layout.app')
 
-@section('title', 'Berita — DPC GMNI Sukabumi Raya')
+@section('title', 'Berita | ' . ($pengaturan?->nama_situs ?? 'DPC GMNI Sukabumi Raya'))
+@section('description', 'Kabar terbaru, siaran pers, dan dinamika gerakan DPC GMNI Sukabumi Raya.')
 
 @section('content')
-    @include('partials.source.source-berita-konten')
+    <div id="berita">
+        @include('partials.berita.hero')
+        @include('partials.berita.grid-berita')
+    </div>
 @endsection

@@ -1,0 +1,92 @@
+@php
+    $kategoriList = $kategoriList ?? collect();
+    $search = $search ?? '';
+    $kategoriSlug = $kategoriSlug ?? '';
+    $totalPublished = $totalPublished ?? 0;
+    $filteredTotal = $filteredTotal ?? 0;
+    $hasFilters = $hasFilters ?? false;
+    $resultCount = $hasFilters ? $filteredTotal : $totalPublished;
+@endphp
+
+<section class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-gutter-md">
+    <div class="bg-surface-dark text-on-surface-dark rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:items-end">
+            <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+                <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface-dark text-balance">
+                    Berita &amp; Siaran Pers
+                </h1>
+                <p class="font-body text-body-md text-on-surface-dark-muted max-w-xl text-pretty">
+                    Kabar kegiatan, sikap organisasi, dan dinamika gerakan kader GMNI se-Sukabumi Raya.
+                </p>
+            </div>
+
+            <div class="lg:col-span-4 flex lg:justify-end">
+                <div class="bg-surface text-on-surface border border-line rounded-md px-gutter-md py-gutter-sm w-full sm:w-auto sm:min-w-48">
+                    <p class="font-headline text-headline-md text-on-surface tabular-nums">{{ number_format($resultCount, 0, ',', '.') }}</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">{{ $hasFilters ? 'berita ditemukan' : 'berita dipublikasikan' }}</p>
+                    @if ($hasFilters)
+                        <p class="font-body text-body-sm text-on-surface-muted tabular-nums">dari {{ number_format($totalPublished, 0, ',', '.') }}</p>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        <form method="GET" action="{{ route('berita.index') }}" class="bg-brand text-on-primary-fixed rounded-md px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm sm:flex-row sm:items-center" role="search">
+            @if ($kategoriSlug !== '')
+                <input type="hidden" name="kategori" value="{{ $kategoriSlug }}">
+            @endif
+
+            <div class="flex min-w-0 flex-1 items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                <label for="berita-search" class="sr-only">Cari berita</label>
+                <input
+                    id="berita-search"
+                    type="search"
+                    name="q"
+                    value="{{ $search }}"
+                    placeholder="Cari judul, isi, atau kata kunci berita..."
+                    class="min-w-0 flex-1 bg-transparent border-0 p-0 font-body text-body-md text-on-primary-fixed placeholder:text-ink/60 focus:ring-0"
+                >
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="submit" class="inline-flex items-center justify-center min-h-11 rounded bg-surface-dark px-gutter-sm font-label text-label-md text-on-surface-dark hover:bg-ink-soft transition-colors duration-state-change">Cari</button>
+                @if ($hasFilters)
+                    <a href="{{ route('berita.index') }}" class="inline-flex items-center justify-center min-h-11 rounded border border-ink/20 px-gutter-sm font-label text-label-md text-on-primary-fixed hover:bg-ink/10 transition-colors duration-state-change">Reset</a>
+                @endif
+            </div>
+        </form>
+
+        @if ($kategoriList->isNotEmpty())
+            <div class="flex flex-wrap items-center gap-gutter-xs" aria-label="Filter kategori berita">
+                <a
+                    href="{{ route('berita.index', array_filter(['q' => $search])) }}"
+                    @if ($kategoriSlug === '') aria-current="true" @endif
+                    @class([
+                        'inline-flex items-center min-h-11 rounded-full border px-gutter-sm font-body text-body-sm transition-colors duration-state-change',
+                        'border-primary bg-primary text-on-primary' => $kategoriSlug === '',
+                        'border-outline-dark bg-transparent text-on-surface-dark-muted hover:border-on-surface-dark-muted hover:text-on-surface-dark' => $kategoriSlug !== '',
+                    ])
+                >
+                    Semua berita
+                    <span class="ml-gutter-xs tabular-nums">({{ number_format($totalPublished, 0, ',', '.') }})</span>
+                </a>
+
+                @foreach ($kategoriList as $kategori)
+                    <a
+                        href="{{ route('berita.index', array_filter(['q' => $search, 'kategori' => $kategori->slug])) }}"
+                        @if ($kategoriSlug === $kategori->slug) aria-current="true" @endif
+                        @class([
+                            'inline-flex items-center min-h-11 rounded-full border px-gutter-sm font-body text-body-sm transition-colors duration-state-change',
+                            'border-primary bg-primary text-on-primary' => $kategoriSlug === $kategori->slug,
+                            'border-outline-dark bg-transparent text-on-surface-dark-muted hover:border-on-surface-dark-muted hover:text-on-surface-dark' => $kategoriSlug !== $kategori->slug,
+                        ])
+                    >
+                        {{ $kategori->nama }}
+                        <span class="ml-gutter-xs tabular-nums">({{ number_format($kategori->berita_count, 0, ',', '.') }})</span>
+                    </a>
+                @endforeach
+            </div>
+        @endif
+    </div>
+</section>

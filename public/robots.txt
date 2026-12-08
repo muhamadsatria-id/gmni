@@ -1,2 +1,8 @@
 User-agent: *
-Disallow:
+Allow: /
+
+Disallow: /admin
+Disallow: /masuk
+Disallow: /keluar
+
+Sitemap: /sitemap.xml

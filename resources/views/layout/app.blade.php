@@ -1,50 +1,75 @@
+@php
+    $pengaturan = $pengaturan ?? null;
+    $sosialMedia = $sosialMedia ?? collect();
+    $dpkList = $dpkList ?? collect();
+
+    $siteName = $pengaturan?->nama_situs ?? 'DPC GMNI Sukabumi Raya';
+    $defaultDescription = $pengaturan?->tagline ?? 'Dewan Pimpinan Cabang Gerakan Mahasiswa Nasional Indonesia Sukabumi Raya.';
+    $pageTitle = trim($__env->yieldContent('title', $siteName));
+    $pageDescription = trim($__env->yieldContent('description', $defaultDescription));
+    $canonicalUrl = $metaCanonical ?? url()->current();
+    $metaImageUrl = $metaImage ?? asset('images/gmni-crest.jpg');
+    $metaTypeValue = $metaType ?? 'website';
+    $robotsValue = $metaRobots ?? 'index,follow';
+@endphp
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'DPC GMNI Sukabumi Raya')</title>
-    <meta name="description" content="@yield('description', 'Dewan Pimpinan Cabang Gerakan Mahasiswa Nasional Indonesia Sukabumi Raya.')">
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDescription }}">
+    <meta name="robots" content="{{ $robotsValue }}">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
 
+    <meta property="og:type" content="{{ $metaTypeValue }}">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:image" content="{{ $metaImageUrl }}">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
+    <meta name="twitter:description" content="{{ $pageDescription }}">
+    <meta name="twitter:image" content="{{ $metaImageUrl }}">
+
+    @if (isset($seoModel) && $seoModel && function_exists('seo'))
+        @php
+            try {
+                echo seo()->for($seoModel);
+            } catch (\Throwable $e) {
+                // Fallback meta manual sudah dirender di atas.
+            }
+        @endphp
+    @endif
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
 
-<body class="min-h-screen bg-white text-ink antialiased">
-    <a href="#main-content"
-        class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
-        Lewati ke konten
-    </a>
+<body class="stitch-home bg-surface text-on-surface font-body min-h-screen flex flex-col">
+    <x-header
+        :pengaturan="$pengaturan ?? null"
+        :sosial-media="$sosialMedia ?? collect()"
+    />
 
-    <x-header />
-
-    @php
-        $referencePages = [
-            'anggota',
-            'berita',
-            'berita.detail',
-            'ilmiyah',
-            'ilmiyah.detail',
-            'galeri',
-            'kalender',
-            'perpustakaan',
-            'struktural',
-            'tentang',
-        ];
-        $usesReferenceLayout = request()->routeIs(...$referencePages);
-    @endphp
-
-    <main id="main-content" @class([
-        'reference-page w-full bg-surface pt-4 sm:pt-2 font-body-md text-body-md text-on-surface' => $usesReferenceLayout,
-        'mx-auto w-full max-w-[1400px] space-y-16 px-4 py-10 sm:px-6 lg:px-8' => !$usesReferenceLayout,
-    ])>
+    <main id="main-content" class="flex-1 w-full">
         @yield('content')
     </main>
 
-    <x-footer />
+    <x-footer
+        :pengaturan="$pengaturan ?? null"
+        :sosial-media="$sosialMedia ?? collect()"
+        :dpk-list="$dpkList ?? collect()"
+    />
+
+    <x-galeri-modal />
 
     @stack('scripts')
 </body>
-
 </html>

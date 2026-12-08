@@ -1,116 +1,149 @@
-@props(['variant' => 'dark'])
-
 @php
-    $tones = [
-        'dark' => [
-            'wrap' => 'bg-[#0a0a0a] text-white border-neutral-800',
-            'heading' => 'text-white',
-            'muted' => 'text-gray-400',
-            'link' => 'text-gray-400 hover:text-[#FFCC00]',
-            'accent' => 'text-[#FFCC00]',
+    $pengaturan = $pengaturan ?? null;
+    $sosialMedia = $sosialMedia ?? collect();
+    $dpkList = $dpkList ?? collect();
+    $siteName = $pengaturan?->nama_situs ?? 'DPC GMNI Sukabumi Raya';
+    $logoUrl = $pengaturan?->getFirstMediaUrl('logo') ?: asset('images/gmni-crest.jpg');
+    $nameParts = explode('GMNI', $siteName, 2);
+    $brandPrimary = trim(($nameParts[0] ?? 'DPC ') . 'GMNI');
+    $brandSecondary = trim($nameParts[1] ?? 'Sukabumi Raya');
+    $homeUrl = route('home');
+    $footerColumns = [
+        [
+            'title' => 'Kalender',
+            'links' => [
+                ['label' => 'Agenda Terdekat', 'href' => route('kalender.index'), 'active' => request()->routeIs('kalender.*')],
+                ['label' => 'Kalender Organisasi', 'href' => route('kalender.index'), 'active' => request()->routeIs('kalender.*')],
+            ],
         ],
-        'light' => [
-            'wrap' => 'bg-paper text-ink border-line',
-            'heading' => 'text-ink',
-            'muted' => 'text-muted',
-            'link' => 'text-muted hover:text-accent',
-            'accent' => 'text-accent',
+        [
+            'title' => 'Berita',
+            'links' => [
+                ['label' => 'Kabar Terbaru', 'href' => route('berita.index'), 'active' => request()->routeIs('berita.*')],
+                ['label' => 'Siaran Pers', 'href' => route('berita.index')],
+                ['label' => 'Kajian & Isu Strategis', 'href' => route('berita.index')],
+                ['label' => 'Agenda & Pengumuman', 'href' => route('kalender.index'), 'active' => request()->routeIs('kalender.*')],
+            ],
         ],
-        'accent' => [
-            'wrap' => 'bg-accent text-white border-white/20',
-            'heading' => 'text-white',
-            'muted' => 'text-white/70',
-            'link' => 'text-white/70 hover:text-brand',
-            'accent' => 'text-brand',
+        [
+            'title' => 'Galeri',
+            'links' => [
+                ['label' => 'Arsip Dokumentasi', 'href' => route('galeri.index'), 'active' => request()->routeIs('galeri.*')],
+            ],
+        ],
+        [
+            'title' => 'Karya Ilmiah',
+            'links' => [
+                ['label' => 'Esai & Opini Kritis', 'href' => route('ilmiyah.index'), 'active' => request()->routeIs('ilmiyah.*')],
+                ['label' => 'Kajian Strategis & Riset', 'href' => route('ilmiyah.index'), 'active' => request()->routeIs('ilmiyah.*')],
+                ['label' => 'Makalah & Jurnal Kaderisasi', 'href' => route('ilmiyah.index'), 'active' => request()->routeIs('ilmiyah.*')],
+                ['label' => 'Resensi Buku & Pemikiran', 'href' => route('perpustakaan.index'), 'active' => request()->routeIs('perpustakaan.*')],
+            ],
+        ],
+        [
+            'title' => 'Tentang Kami',
+            'links' => [
+                ['label' => 'Sejarah GMNI & DPC Sukabumi Raya', 'href' => route('tentang.index'), 'active' => request()->routeIs('tentang.*')],
+                ['label' => 'Jejak Kepemimpinan', 'href' => route('tentang.index') . '#jejak-kepemimpinan'],
+                ['label' => 'Cakupan Wilayah & DPK', 'href' => route('tentang.index') . '#sebaran'],
+            ],
         ],
     ];
-    $tone = $tones[$variant] ?? $tones['dark'];
-
-    $portal = [
-        ['label' => 'Beranda', 'route' => 'home'],
-        ['label' => 'Database Anggota', 'route' => 'anggota'],
-        ['label' => 'Struktural Kepengurusan', 'route' => 'struktural'],
-        ['label' => 'Perpustakaan Digital', 'route' => 'perpustakaan'],
-        ['label' => 'Kalender Agenda', 'route' => 'kalender'],
-        ['label' => 'Siaran Pers &amp; Berita', 'route' => 'berita'],
-        ['label' => 'Karya Ilmiah &amp; Jurnal', 'route' => 'ilmiyah'],
-        ['label' => 'Galeri Dokumentasi', 'route' => 'galeri'],
-    ];
-    $bases = ['DPK GMNI UMMI', 'DPK GMNI Nusa Putra', 'DPK GMNI STIE PGRI', 'DPK GMNI STH Pasundan', 'DPK GMNI STIKES', 'DPK GMNI UBSI', 'DPK Linggabuana', 'DPK Politeknik Sukabumi'];
 @endphp
 
-<footer class="w-full pt-16 pb-12 px-8 border-t {{ $tone['wrap'] }}" data-purpose="global-footer">
-    <div class="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-neutral-800">
-        <div class="lg:col-span-4 space-y-4">
-            <div class="flex items-center space-x-3">
-                <img alt="Logo GMNI" class="h-14 w-auto object-contain"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAueW3-SxZi5JWksdHeou6SYDTu1LgAGdXexWXoTPvhgpGpLK94KBt1N0czka5RUMGenD5IZxyTF-iA48DBKwxl1IS56EOH3-wHO-xP3g1lmF_iVyzoviI1rVCJtKCIwCBBMmke1ULLU68qNehWe1sPs7e4qVauqQnLa-2BfJ_sGeblUrORfY4tUhpEwoU1nj7KRqhwcEY6NMq87wc6JvXqNMaMRBIoAMMlVWkOJLYVxNnYYbnqDVA">
-                <div class="flex flex-col">
-                    <span class="text-[18px] font-bold tracking-tight {{ $tone['heading'] }} leading-tight">DPC GMNI</span>
-                    <span class="text-[11px] font-bold {{ $tone['accent'] }} uppercase tracking-wider">Sukabumi Raya</span>
-                </div>
-            </div>
-            <div class="inline-block px-2.5 py-1 bg-red-950/80 border border-red-700/60 rounded text-[11px] font-bold text-red-200 tracking-wide">
-                Pejuang Pemikir - Pemikir Pejuang
-            </div>
-            <p class="{{ $tone['muted'] }} text-[13px] leading-relaxed">
-                Dewan Pimpinan Cabang Gerakan Mahasiswa Nasional Indonesia (DPC GMNI) Sukabumi Raya. Wadah kaderisasi, pergerakan advokasi kerakyatan, dan kajian intelektual berasaskan Marhaenisme.
+<footer id="tentang-kami" class="bg-surface-dark text-on-surface-dark w-full py-section scroll-mt-24">
+    <div class="max-w-6xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <a href="{{ $homeUrl }}#beranda" class="flex items-center gap-gutter-sm">
+                <img src="{{ $logoUrl }}" alt="Logo {{ $siteName }}" class="w-9 h-9 rounded-sm object-contain">
+                <span class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface-dark leading-none">{{ $brandPrimary }}</span>
+                    <span class="font-label text-label-sm text-on-surface-dark-muted tracking-wider">{{ $brandSecondary }}</span>
+                </span>
+            </a>
+
+            <p class="font-label text-label-md text-on-surface-dark">
+                {{ $pengaturan?->judul_footer ?: $siteName }}
             </p>
-            <div class="space-y-1.5 text-[12px] {{ $tone['muted'] }} pt-1">
-                <div class="flex items-start space-x-2"><span class="{{ $tone['accent'] }}">📍</span><span>Jl. Veteran No. 19, Kota Sukabumi, Jawa Barat</span></div>
-                <div class="flex items-center space-x-2"><span class="{{ $tone['accent'] }}">✉</span><a class="hover:text-[#FFCC00] transition-colors" href="mailto:kontak@dpcsukabumi.gmni.or.id">kontak@dpcsukabumi.gmni.or.id</a></div>
-            </div>
-        </div>
 
-        <div class="lg:col-span-3 space-y-4">
-            <h4 class="text-[15px] font-bold {{ $tone['heading'] }} tracking-wide border-b border-neutral-800 pb-2.5 flex items-center justify-between">
-                <span>Navigasi Portal</span><span class="w-1.5 h-1.5 rounded-full {{ $tone['accent'] === 'text-[#FFCC00]' ? 'bg-[#FFCC00]' : 'bg-brand' }}"></span>
-            </h4>
-            <ul class="space-y-2 text-[13px] {{ $tone['muted'] }}">
-                @foreach ($portal as $link)
-                    <li><a class="hover:text-[#FFCC00] transition-colors flex items-center space-x-1.5" href="{{ route($link['route']) }}"><span class="text-[10px] text-neutral-600">›</span><span>{!! $link['label'] !!}</span></a></li>
-                @endforeach
-            </ul>
-        </div>
+            @if ($pengaturan?->alamat_footer)
+                <p class="font-body text-body-sm text-on-surface-dark-muted max-w-xs">
+                    {{ $pengaturan->alamat_footer }}
+                </p>
+            @endif
 
-        <div class="lg:col-span-3 space-y-4">
-            <h4 class="text-[15px] font-bold {{ $tone['heading'] }} tracking-wide border-b border-neutral-800 pb-2.5 flex items-center justify-between">
-                <span>Komisariat Basis</span><span class="w-1.5 h-1.5 rounded-full bg-red-700"></span>
-            </h4>
-            <ul class="space-y-2 text-[13px] {{ $tone['muted'] }}">
-                @foreach ($bases as $base)
-                    <li><a class="hover:text-white transition-colors flex items-center space-x-1.5" href="{{ route('tentang') }}"><span class="text-[10px] text-red-500">★</span><span>{{ $base }}</span></a></li>
-                @endforeach
-            </ul>
-        </div>
-
-        <div class="lg:col-span-2 space-y-4">
-            <h4 class="text-[15px] font-bold {{ $tone['heading'] }} tracking-wide border-b border-neutral-800 pb-2.5 flex items-center justify-between">
-                <span>Jaringan &amp; Tautan</span><span class="w-1.5 h-1.5 rounded-full {{ $tone['accent'] === 'text-[#FFCC00]' ? 'bg-[#FFCC00]' : 'bg-brand' }}"></span>
-            </h4>
-            <ul class="space-y-2 text-[13px] {{ $tone['muted'] }}">
-                <li><a class="hover:text-[#FFCC00] transition-colors" href="#">DPP GMNI Pusat</a></li>
-                <li><a class="hover:text-[#FFCC00] transition-colors" href="#">DPD GMNI Jawa Barat</a></li>
-                <li><a class="hover:text-[#FFCC00] transition-colors" href="#">PA GMNI Sukabumi</a></li>
-                <li><a class="hover:text-[#FFCC00] transition-colors" href="#">Advokasi Marhaen</a></li>
-            </ul>
-            <div class="pt-3">
-                <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-2">Media Sosial</span>
-                <div class="flex items-center space-x-2">
-                    <a class="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-gray-300 hover:text-[#FFCC00] hover:border-neutral-700 transition-colors" href="#" title="Instagram @gmnisukabumi"><span class="text-xs font-bold">IG</span></a>
-                    <a class="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-gray-300 hover:text-red-500 hover:border-neutral-700 transition-colors" href="#" title="YouTube"><span class="text-xs font-bold">YT</span></a>
-                    <a class="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-gray-300 hover:text-blue-400 hover:border-neutral-700 transition-colors" href="#" title="Facebook"><span class="text-xs font-bold">FB</span></a>
-                    <a class="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-gray-300 hover:text-white hover:border-neutral-700 transition-colors" href="#" title="Twitter / X"><span class="text-xs font-bold">𝕏</span></a>
+            @if ($pengaturan?->email_kontak || $pengaturan?->telepon_kontak)
+                <div class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-dark-muted">
+                    @if ($pengaturan?->email_kontak)
+                        <a href="mailto:{{ $pengaturan->email_kontak }}" class="inline-flex items-center min-h-6 hover:text-on-surface-dark transition-colors duration-state-change">{{ $pengaturan->email_kontak }}</a>
+                    @endif
+                    @if ($pengaturan?->telepon_kontak)
+                        <a href="tel:{{ $pengaturan->telepon_kontak }}" class="inline-flex items-center min-h-6 hover:text-on-surface-dark transition-colors duration-state-change">{{ $pengaturan->telepon_kontak }}</a>
+                    @endif
                 </div>
-            </div>
+            @endif
+
+            @if ($sosialMedia->isNotEmpty())
+                <div class="flex items-center gap-gutter-sm mt-gutter-xs">
+                    @foreach ($sosialMedia as $social)
+                        @php
+                            $platform = strtolower((string) $social->platform);
+                            $label = $social->label ?: ucfirst($platform);
+                        @endphp
+                        <a href="{{ $social->url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }} {{ $siteName }}" title="{{ $label }}" class="w-8 h-8 rounded-full bg-surface text-on-surface flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                            @switch($platform)
+                                @case('instagram')
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"></path></svg>
+                                    @break
+                                @case('facebook')
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02Z"></path></svg>
+                                    @break
+                                @case('tiktok')
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"></path></svg>
+                                    @break
+                                @default
+                                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+                            @endswitch
+                        </a>
+                    @endforeach
+                </div>
+            @endif
         </div>
-    </div>
-    <div class="max-w-[1400px] mx-auto pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs {{ $tone['muted'] }}">
-        <p>© 2025 DPC GMNI Sukabumi Raya. Seluruh Hak Cipta Dilindungi Undang-Undang.</p>
-        <div class="flex items-center space-x-6">
-            <a class="hover:text-[#FFCC00] transition-colors" href="#">Kebijakan Privasi</a><span class="text-neutral-700">•</span>
-            <a class="hover:text-[#FFCC00] transition-colors" href="#">Syarat &amp; Ketentuan</a><span class="text-neutral-700">•</span>
-            <a class="hover:text-[#FFCC00] transition-colors" href="#">Pedoman Kaderisasi</a>
+
+        <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-label text-label-md text-on-surface-dark">Struktural</h3>
+                <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-dark-muted">
+                    @forelse ($dpkList as $dpk)
+                        <li>
+                            <a href="{{ route('struktural.index') }}" class="inline-flex items-center min-h-6 hover:text-on-surface-dark transition-colors duration-state-change">{{ $dpk->nama }}</a>
+                        </li>
+                    @empty
+                        <li>Data DPK belum tersedia.</li>
+                    @endforelse
+                </ul>
+            </div>
+
+            @foreach ($footerColumns as $column)
+                <div class="flex flex-col gap-gutter-sm">
+                    <h3 class="font-label text-label-md text-on-surface-dark">{{ $column['title'] }}</h3>
+                    <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-dark-muted">
+                        @foreach ($column['links'] as $link)
+                            <li>
+                                <a
+                                    href="{{ $link['href'] }}"
+                                    @if ($link['active'] ?? false) aria-current="page" @endif
+                                    @class([
+                                        'inline-flex items-center min-h-6 transition-colors duration-state-change',
+                                        'text-brand' => $link['active'] ?? false,
+                                        'hover:text-on-surface-dark' => ! ($link['active'] ?? false),
+                                    ])
+                                >{{ $link['label'] }}</a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endforeach
         </div>
     </div>
 </footer>
