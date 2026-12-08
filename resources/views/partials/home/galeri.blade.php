@@ -1,74 +1,35 @@
 @php
     $galeri = $galeri ?? collect();
     $fallbackImage = asset('images/home-galeri.jpg');
+    $galeriItems = $galeri->map(function ($item) use ($fallbackImage) {
+        return [
+            'src' => $item->coverUrl() ?: $fallbackImage,
+        ];
+    })->values();
 @endphp
 
 <section id="galeri" class="w-full py-section flex flex-col items-center gap-gutter-xl overflow-hidden scroll-mt-24">
-    <div class="max-w-6xl mx-auto px-gutter-lg w-full flex flex-col sm:flex-row sm:items-end sm:justify-between gap-gutter-md">
-        <div class="flex flex-col gap-gutter-xs">
-            <h2 class="font-headline text-headline-md text-on-surface text-balance">Jejak Visual Organisasi</h2>
-            <p class="font-body text-body-sm text-on-surface-muted">Dokumentasi kegiatan dan arsip visual GMNI Sukabumi Raya.</p>
-        </div>
-
-        @if ($galeri->count() > 1)
-            <div class="flex items-center gap-gutter-xs">
-                <button type="button" data-galeri-prev class="inline-flex items-center justify-center min-h-11 min-w-11 rounded border border-line bg-surface text-on-surface hover:border-ink hover:bg-surface-container transition-colors duration-state-change" aria-label="Geser galeri ke kiri" aria-controls="galeri-track">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
-                </button>
-                <button type="button" data-galeri-next class="inline-flex items-center justify-center min-h-11 min-w-11 rounded border border-line bg-surface text-on-surface hover:border-ink hover:bg-surface-container transition-colors duration-state-change" aria-label="Geser galeri ke kanan" aria-controls="galeri-track">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
-                </button>
-            </div>
-        @endif
+    <div class="max-w-6xl mx-auto px-gutter-lg w-full flex flex-col items-center text-center gap-gutter-xs">
+        <h2 class="font-headline text-headline-md text-on-surface text-balance">Jejak Visual Organisasi</h2>
+        <p class="font-body text-body-sm text-on-surface-muted">Dokumentasi kegiatan dan arsip visual GMNI Sukabumi Raya.</p>
     </div>
 
     @if ($galeri->isNotEmpty())
-        <div class="relative w-full max-w-full" data-galeri-slider>
-            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" class="w-full h-8 text-surface fill-current absolute top-0 left-0 z-10 pointer-events-none">
-                <path d="M0,0 L1440,0 L1440,12 Q720,48 0,12 Z"></path>
-            </svg>
-
-            <div class="overflow-hidden px-gutter-md" data-galeri-viewport tabindex="0" aria-label="Slider galeri, gunakan tombol panah untuk menggeser">
-                <div id="galeri-track" class="flex gap-gutter-md transition-transform duration-500 ease-in-out" data-galeri-track>
-                    @foreach ($galeri as $item)
-                        @php
-                            $imageUrl = $item->coverUrl() ?: $fallbackImage;
-                            $tanggal = $item->tanggal_kegiatan?->copy()->locale('id')?->translatedFormat('j F Y');
-                            $meta = collect([$item->kategori?->nama, $tanggal])->filter()->implode(' · ');
-                        @endphp
-                        <div class="w-[78%] sm:w-[46%] lg:w-[calc(25%-12px)] shrink-0" data-galeri-slide>
-                            <button
-                                type="button"
-                                class="group block w-full text-left"
-                                data-galeri-open
-                                data-galeri-src="{{ $imageUrl }}"
-                                data-galeri-title="{{ $item->nama }}"
-                                data-galeri-alt="{{ $item->nama }}"
-                                data-galeri-meta="{{ $meta }}"
-                                aria-label="Buka foto {{ $item->nama }}"
-                            >
-                                <img
-                                    src="{{ $imageUrl }}"
-                                    alt="{{ $item->nama }}"
-                                    width="960"
-                                    height="720"
-                                    class="w-full h-56 sm:h-64 object-cover rounded-sm bg-surface-container group-hover:opacity-90 transition-opacity duration-state-change"
-                                    loading="lazy"
-                                    decoding="async"
-                                >
-                                <span class="mt-gutter-xs flex flex-col gap-1">
-                                    <span class="font-label text-label-sm text-on-surface-muted">{{ $meta !== '' ? $meta : 'Dokumentasi GMNI' }}</span>
-                                    <span class="font-title text-title-md text-on-surface line-clamp-2">{{ $item->nama }}</span>
-                                </span>
-                            </button>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-
-            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" class="w-full h-8 text-surface fill-current absolute bottom-0 left-0 z-10 pointer-events-none">
-                <path d="M0,48 L1440,48 L1440,36 Q720,0 0,36 Z"></path>
-            </svg>
+        <div
+            id="tgh94xHero"
+            class="tgh94x-hero"
+            data-tgh94x-hero
+            data-tgh94x-items='@json($galeriItems)'
+            data-speed="4"
+            data-tile-height="34"
+            data-aspect-ratio="1.7778"
+            data-gap="6"
+            data-axis="50"
+            data-curve="80"
+            data-fade="10"
+        >
+            <style id="tgh94x-dynamic-style"></style>
+            <div id="tgh94xBand" class="tgh94x-band" aria-hidden="true"></div>
         </div>
 
         <a href="{{ route('galeri.index') }}" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change">
@@ -85,81 +46,256 @@
 </section>
 
 @once
+    @push('styles')
+        <style>
+            .tgh94x-hero {
+                --tgh94x-bg-surface: var(--color-surface, #ffffff);
+                --tgh94x-bg-muted: var(--color-surface-container, #f3f4f6);
+                position: relative;
+                height: 520px;
+                width: 100%;
+                overflow: hidden;
+                background-color: var(--tgh94x-bg-surface);
+                container-type: size;
+            }
+
+            .tgh94x-hero *,
+            .tgh94x-hero *::before,
+            .tgh94x-hero *::after {
+                box-sizing: border-box;
+            }
+
+            .tgh94x-band {
+                pointer-events: none;
+                position: absolute;
+                inset: 0;
+                opacity: 0;
+                transition: opacity 0.5s ease;
+            }
+
+            .tgh94x-band.is-ready {
+                opacity: 1;
+            }
+
+            .tgh94x-tile {
+                position: absolute;
+                transform-style: preserve-3d;
+                animation-timing-function: linear;
+                animation-iteration-count: infinite;
+            }
+
+            .tgh94x-slice {
+                position: absolute;
+                top: 0;
+                overflow: hidden;
+                background-color: var(--tgh94x-bg-muted);
+            }
+
+            .tgh94x-slice.is-first {
+                border-top-left-radius: 8px;
+                border-bottom-left-radius: 8px;
+            }
+
+            .tgh94x-slice.is-last {
+                border-top-right-radius: 8px;
+                border-bottom-right-radius: 8px;
+            }
+
+            .tgh94x-slice img {
+                position: absolute;
+                top: 0;
+                max-width: none;
+                object-fit: cover;
+                user-select: none;
+                -webkit-user-drag: none;
+            }
+
+            @media (max-width: 640px) {
+                .tgh94x-hero {
+                    height: 380px;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .tgh94x-tile {
+                    animation-play-state: paused !important;
+                }
+            }
+        </style>
+    @endpush
+
     @push('scripts')
         <script>
-            (() => {
-                const slider = document.querySelector('[data-galeri-slider]');
-                if (!slider) return;
+            (function () {
+                const SLICES = 16;
+                const CAMERA = 1.6;
+                const MAX_WIDTH = 55;
 
-                const viewport = slider.querySelector('[data-galeri-viewport]');
-                const track = slider.querySelector('[data-galeri-track]');
-                const slides = Array.from(track.querySelectorAll('[data-galeri-slide]'));
-                const prev = document.querySelector('[data-galeri-prev]');
-                const next = document.querySelector('[data-galeri-next]');
-                if (!viewport || !track || slides.length === 0) return;
+                const hero = document.getElementById("tgh94xHero");
+                const band = document.getElementById("tgh94xBand");
+                const dynamicStyle = document.getElementById("tgh94x-dynamic-style");
+                if (!hero || !band || !dynamicStyle) return;
 
-                let index = 0;
-                let timer = null;
-                let paused = false;
-                const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                let IMAGES = [];
+                try {
+                    IMAGES = JSON.parse(hero.dataset.tgh94xItems || "[]");
+                } catch (_) {
+                    IMAGES = [];
+                }
+                if (!Array.isArray(IMAGES) || IMAGES.length === 0) return;
 
-                const visibleCount = () => {
-                    const viewportWidth = viewport.clientWidth;
-                    const slideWidth = slides[0].getBoundingClientRect().width;
-                    const gap = parseFloat(getComputedStyle(track).gap || '0');
-                    return Math.max(1, Math.floor((viewportWidth + gap) / (slideWidth + gap)));
-                };
+                const speed = Number(hero.dataset.speed ?? 4);
+                const tileHeight = Number(hero.dataset.tileHeight ?? 34);
+                const aspectRatio = Number(hero.dataset.aspectRatio ?? 16 / 9);
+                const gap = Number(hero.dataset.gap ?? 6);
+                const axis = Number(hero.dataset.axis ?? 50);
+                const curve = Number(hero.dataset.curve ?? 80);
+                const fade = Number(hero.dataset.fade ?? 10);
 
-                const maxIndex = () => Math.max(0, slides.length - visibleCount());
+                const bend = (Math.min(85, Math.max(5, curve)) * Math.PI) / 180;
+                const orbitName = "tgh94xOrbit_" + Math.random().toString(36).slice(2, 8);
+                const tileClass = "tgh94xTile_" + Math.random().toString(36).slice(2, 8);
 
-                const update = () => {
-                    const slideWidth = slides[0].getBoundingClientRect().width;
-                    const gap = parseFloat(getComputedStyle(track).gap || '0');
-                    index = Math.min(index, maxIndex());
-                    track.style.transform = `translateX(-${index * (slideWidth + gap)}px)`;
-                };
+                let currentSignature = "";
 
-                const goNext = () => {
-                    index = index >= maxIndex() ? 0 : index + 1;
-                    update();
-                };
+                function arc(rad) {
+                    return (CAMERA - 1 + Math.cos(rad)) / (2 * CAMERA * Math.sin(rad));
+                }
 
-                const goPrev = () => {
-                    index = index <= 0 ? maxIndex() : index - 1;
-                    update();
-                };
+                function measure(width, height) {
+                    const h = Math.min(
+                        (tileHeight / 100) * height,
+                        ((MAX_WIDTH / 100) * width) / aspectRatio
+                    );
+                    const radius = width * arc(bend);
+                    if (!(h > 0) || !(radius > 0)) {
+                        return { columns: 2, sweep: 0, unit: 0, limit: 0 };
+                    }
+                    const deg = (rad) => (rad * 180) / Math.PI;
+                    const unit = deg(h / radius);
+                    const pitch = (aspectRatio + gap / 100) * unit;
+                    const limit = deg(bend) + (aspectRatio * unit) / 2;
+                    const columns = Math.min(60, Math.max(2, Math.ceil((2 * limit) / pitch)));
+                    const round = (n) => +n.toFixed(4);
+                    const sweep = round((columns * pitch) / 2);
+                    return {
+                        columns,
+                        sweep,
+                        unit: round(unit),
+                        limit: round(Math.min(sweep, limit))
+                    };
+                }
 
-                const stop = () => {
-                    if (timer) window.clearInterval(timer);
-                    timer = null;
-                };
-
-                const start = () => {
-                    stop();
-                    if (prefersReduced || paused || slides.length <= visibleCount()) return;
-                    timer = window.setInterval(goPrev, 3500);
-                };
-
-                prev?.addEventListener('click', () => { goPrev(); start(); });
-                next?.addEventListener('click', () => { goNext(); start(); });
-
-                slider.addEventListener('mouseenter', () => { paused = true; stop(); });
-                slider.addEventListener('mouseleave', () => { paused = false; start(); });
-                slider.addEventListener('focusin', () => { paused = true; stop(); });
-                slider.addEventListener('focusout', () => { paused = false; start(); });
-
-                viewport.addEventListener('keydown', (event) => {
-                    if (event.key === 'ArrowRight') { event.preventDefault(); goNext(); start(); }
-                    if (event.key === 'ArrowLeft') { event.preventDefault(); goPrev(); start(); }
+                IMAGES.forEach(({ src }) => {
+                    if (!src) return;
+                    const pre = new Image();
+                    pre.src = src;
                 });
 
-                window.addEventListener('resize', () => {
-                    update();
-                    start();
-                });
+                const r = 100 * arc(bend);
+                const radiusCss = `${+r.toFixed(3)}cqw`;
+                const maskCss = `linear-gradient(90deg, transparent, #000 ${fade}%, #000 ${100 - fade}%, transparent)`;
 
-                update();
-                start();
+                band.style.perspective = `${+(r * CAMERA).toFixed(3)}cqw`;
+                band.style.perspectiveOrigin = `50% ${axis}%`;
+                band.style.maskImage = maskCss;
+                band.style.webkitMaskImage = maskCss;
+
+                function u(n) {
+                    return `calc(${+n.toFixed(4)} * min(${tileHeight}cqh, ${+(MAX_WIDTH / aspectRatio).toFixed(4)}cqw))`;
+                }
+
+                function turn(deg) {
+                    return `translateZ(${radiusCss}) rotateY(${+deg.toFixed(4)}deg) translateZ(-${radiusCss})`;
+                }
+
+                function build(width, height) {
+                    const { columns, sweep, unit, limit } = measure(width, height);
+                    const sig = `${columns}|${sweep}|${unit}|${limit}`;
+                    if (sig === currentSignature) return;
+                    currentSignature = sig;
+
+                    const hide = +(((sweep - limit) / (2 * sweep || 1)) * 100).toFixed(4);
+                    dynamicStyle.textContent =
+                        `@keyframes ${orbitName}{` +
+                        `from{transform:${turn(-sweep)}}to{transform:${turn(sweep)}}` +
+                        `0%,${hide}%,${100 - hide}%,100%{visibility:hidden}` +
+                        `${hide + 0.001}%,${100 - hide - 0.001}%{visibility:visible}}` +
+                        `@media(prefers-reduced-motion:reduce){.${tileClass}{animation-play-state:paused}}`;
+
+                    const share = aspectRatio / SLICES;
+                    const duration = columns * speed;
+                    const fragment = document.createDocumentFragment();
+
+                    for (let t = 0; t < columns; t++) {
+                        const first = columns - 1 - t;
+                        let shownIndex = first;
+
+                        const tileEl = document.createElement("div");
+                        tileEl.className = `tgh94x-tile ${tileClass}`;
+                        tileEl.style.left = `calc(50% - ${u(aspectRatio / 2)})`;
+                        tileEl.style.top = `calc(${axis}% - ${u(0.5)})`;
+                        tileEl.style.width = u(aspectRatio);
+                        tileEl.style.height = u(1);
+                        tileEl.style.animationName = orbitName;
+                        tileEl.style.animationDuration = `${duration}s`;
+                        tileEl.style.animationDelay = `${-t * speed}s`;
+
+                        const sliceImgs = [];
+
+                        for (let k = 0; k < SLICES; k++) {
+                            const sliceEl = document.createElement("div");
+                            sliceEl.className = "tgh94x-slice";
+                            if (k === 0) sliceEl.classList.add("is-first");
+                            if (k === SLICES - 1) sliceEl.classList.add("is-last");
+
+                            sliceEl.style.left = u((aspectRatio - share) / 2);
+                            sliceEl.style.width = k === SLICES - 1 ? u(share) : `calc(${u(share)} + 1px)`;
+                            sliceEl.style.height = u(1);
+                            sliceEl.style.transform = turn((aspectRatio / 2 - (k + 0.5) * share) * unit);
+
+                            const imgData = IMAGES[shownIndex % Math.max(IMAGES.length, 1)];
+                            if (imgData) {
+                                const imgEl = document.createElement("img");
+                                imgEl.src = imgData.src;
+                                imgEl.alt = "";
+                                imgEl.draggable = false;
+                                imgEl.style.left = u(-k * share);
+                                imgEl.style.width = u(aspectRatio);
+                                imgEl.style.height = u(1);
+                                sliceEl.appendChild(imgEl);
+                                sliceImgs.push(imgEl);
+                            }
+
+                            tileEl.appendChild(sliceEl);
+                        }
+
+                        tileEl.addEventListener("animationiteration", (e) => {
+                            const lap = Math.round(e.elapsedTime / duration);
+                            const nextIndex = lap * columns + first;
+                            if (nextIndex === shownIndex) return;
+                            shownIndex = nextIndex;
+                            const nextImg = IMAGES[shownIndex % Math.max(IMAGES.length, 1)];
+                            if (!nextImg) return;
+                            sliceImgs.forEach((imgEl) => {
+                                imgEl.src = nextImg.src;
+                            });
+                        });
+
+                        fragment.appendChild(tileEl);
+                    }
+
+                    band.replaceChildren(fragment);
+                    band.classList.add("is-ready");
+                }
+
+                const ro = new ResizeObserver((entries) => {
+                    for (const entry of entries) {
+                        const { width, height } = entry.contentRect;
+                        build(width, height);
+                    }
+                });
+                ro.observe(hero);
             })();
         </script>
     @endpush

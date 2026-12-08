@@ -31,16 +31,17 @@
         </div>
 
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div class="relative w-full max-w-sm aspect-[4/5] rounded-lg bg-ink-soft border border-outline-dark p-gutter-xl flex items-center justify-center">
-                <img
-                    src="{{ $logoUrl }}"
-                    alt="Lambang {{ $siteName }}"
-                    width="640"
-                    height="640"
-                    loading="eager"
-                    decoding="async"
-                    class="w-full h-full object-contain"
-                >
+            <div class="relative w-50 max-w-sm aspect-[4/5] rounded-lg bg-ink-soft border border-outline-dark p-gutter-xl flex items-center justify-center">
+                <video
+        src="{{ asset('assets/videos/logo-hero.webm') }}"
+        aria-label="Lambang {{ $siteName }}"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        class="w-full h-full object-cover scale-110"
+    ></video>
             </div>
         </div>
     </div>

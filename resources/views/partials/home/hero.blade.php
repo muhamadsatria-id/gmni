@@ -22,8 +22,17 @@
             </a>
         </div>
 
-        <div class="lg:col-span-5 flex items-center justify-center">
-            <img src="{{ $heroImage }}" alt="Lambang {{ $siteName }}" class="w-64 h-64 lg:w-80 lg:h-80 object-contain rounded-lg" loading="eager" decoding="async">
-        </div>
+        <div class="lg:col-span-5 flex items-center justify-center w-full h-full min-h-[420px] sm:min-h-[500px] lg:min-h-[600px] overflow-hidden rounded-lg">
+    <video
+        src="{{ asset('assets/videos/logo-hero.webm') }}"
+        aria-label="Lambang {{ $siteName }}"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        class="w-full h-full object-cover scale-110"
+    ></video>
+</div>
     </div>
 </section>
