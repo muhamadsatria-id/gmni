@@ -5,7 +5,7 @@
 
 @section('content')
     <div id="berita">
-        @include('partials.berita.hero')
+        @include('partials.berita.sorotan')
         @include('partials.berita.grid-berita')
     </div>
 @endsection

@@ -12,7 +12,7 @@
     $hasFilters = $hasFilters ?? false;
 @endphp
 
-<section class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-lg">
+<section class="container max-w-6xl mx-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-lg">
     <form method="GET" action="{{ route('anggota.index') }}" class="flex flex-wrap items-center gap-gutter-md" role="search" aria-label="Cari dan filter data anggota">
         <div class="bg-primary text-on-primary rounded px-gutter-md flex items-center gap-gutter-xs min-h-11 min-w-[240px] flex-1 sm:flex-none">
             <span class="material-symbols-outlined text-label-lg" aria-hidden="true">search</span>
@@ -134,17 +134,17 @@
                         <tr @class(['bg-ink-soft' => $ktaAnggota?->is($member)])>
                             <td class="px-gutter-md py-gutter-md align-top font-body text-body-sm">
                                 <span class="block text-on-surface-dark">{{ $member->nama }}</span>
-                                @if ($member->no_kta)
+                                <!-- @if ($member->no_kta)
                                     <span class="block font-label text-label-sm text-on-surface-dark-muted tabular-nums">{{ $member->no_kta }}</span>
-                                @endif
-                                <span class="inline-flex items-center gap-gutter-xs mt-gutter-xs font-label text-label-sm text-on-surface-dark-muted">
+                                @endif -->
+                                <!-- <span class="inline-flex items-center gap-gutter-xs mt-gutter-xs font-label text-label-sm text-on-surface-dark-muted">
                                     <span @class([
                                         'w-1.5 h-1.5 rounded-full',
                                         'bg-primary' => $isActive,
                                         'bg-on-surface-dark-muted' => ! $isActive,
                                     ]) aria-hidden="true"></span>
                                     <span>{{ ucfirst($statusLabel) }}</span>
-                                </span>
+                                </span> -->
                             </td>
                             <td class="px-gutter-md py-gutter-md align-top font-body text-body-sm">
                                 <div class="flex flex-col gap-gutter-xs">

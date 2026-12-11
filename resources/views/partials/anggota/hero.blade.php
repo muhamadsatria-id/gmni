@@ -7,14 +7,14 @@
     ];
 @endphp
 
-<section class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-gutter-lg">
+<section class="container max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-gutter-lg">
     <div class="bg-surface-dark text-on-surface-dark rounded-lg p-gutter-xl lg:p-section flex flex-col gap-gutter-lg">
         <div class="flex flex-col gap-gutter-sm">
-            <h1 class="font-headline text-headline-md text-on-surface-dark">
+            <h1 class="section-title font-headline text-headline-md text-on-surface-dark">
                 Database Kader &amp; Anggota<br>GMNI Sukabumi Raya
             </h1>
 
-            <p class="font-body text-body-sm text-on-surface-dark-muted max-w-md">
+            <p class="section-desc font-body text-body-sm text-on-surface-dark-muted max-w-md">
                 Basis data resmi kader dan anggota DPC GMNI Sukabumi Raya, mencakup komisariat, riwayat kaderisasi, strata pendidikan, dan jabatan struktural.
             </p>
         </div>

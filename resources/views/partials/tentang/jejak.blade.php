@@ -2,7 +2,7 @@
     $struktural = $struktural ?? collect();
 @endphp
 
-<section id="jejak-kepemimpinan" class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
+<section id="jejak-kepemimpinan" class="container max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
     <div class="flex flex-col items-center text-center gap-gutter-xs">
         <p class="font-label text-label-md text-primary">Jejak kepemimpinan</p>
         <h2 class="font-headline text-headline-md text-on-surface">Pengurus DPC GMNI Sukabumi Raya</h2>

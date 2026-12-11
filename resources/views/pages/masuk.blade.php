@@ -4,7 +4,7 @@
 @section('description', 'Masuk untuk mengakses dokumen khusus anggota GMNI Sukabumi Raya.')
 
 @section('content')
-    <section class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl">
+    <section class="container max-w-6xl mx-auto px-gutter-lg py-gutter-xl">
         <div class="max-w-md mx-auto bg-surface border border-line rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
                 <p class="font-label text-label-md text-primary">Akses Anggota</p>

@@ -10,10 +10,10 @@
 @endphp
 
 @if ($featuredMain)
-    <section id="koleksi-unggulan" class="max-w-6xl mx-auto px-gutter-lg py-gutter-md scroll-mt-24">
+    <section id="koleksi-unggulan" class="container max-w-6xl mx-auto px-gutter-lg py-gutter-md scroll-mt-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
             <article class="lg:col-span-7 bg-surface-dark text-on-surface-dark rounded-lg p-gutter-lg sm:p-gutter-xl grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg">
-                <div class="sm:col-span-5 flex flex-col gap-gutter-md">
+                <div class="sm:col-span-5 flex flex-col">
                     <img
                         src="{{ $featuredMain->coverUrl() }}"
                         alt="Sampul {{ $featuredMain->judul }}"
@@ -22,44 +22,22 @@
                         loading="eager"
                         decoding="async"
                         class="w-full h-64 sm:h-80 lg:h-full object-cover rounded-md"
-                    >
-
-                    <div class="grid grid-cols-2 gap-gutter-sm">
-                        @if ($featuredDokumen)
-                            <a href="{{ $featuredDokumen }}" target="_blank" rel="noopener noreferrer" aria-label="Baca online {{ $featuredMain->judul }}" class="inline-flex items-center justify-center min-h-11 rounded bg-brand px-gutter-sm font-label text-label-md text-on-primary-fixed hover:bg-brand-dark transition-colors duration-state-change">Baca online</a>
-                            <a href="{{ $featuredDokumen }}" download aria-label="Unduh {{ $featuredMain->judul }}" class="inline-flex items-center justify-center min-h-11 rounded border border-outline-dark px-gutter-sm font-label text-label-md text-on-surface-dark hover:bg-ink-soft transition-colors duration-state-change">Unduh</a>
-                        @else
-                            <p class="col-span-2 font-body text-body-sm text-on-surface-dark-muted">Dokumen belum tersedia.</p>
-                        @endif
-                    </div>
+                    />
                 </div>
 
                 <div class="sm:col-span-7 flex flex-col justify-between gap-gutter-lg">
                     <div class="flex flex-col gap-gutter-sm">
-                        <p class="font-body text-body-sm text-on-surface-dark-muted">{{ $featuredMain->kategori?->nama ?: 'Tanpa kategori' }}</p>
                         <h2 class="font-headline text-headline-md sm:text-headline-lg text-on-surface-dark uppercase tracking-tight">{{ $featuredMain->judul }}</h2>
                         <p class="font-body text-body-md text-on-surface-dark-muted">{{ \Illuminate\Support\Str::limit($featuredMain->abstrak ?: 'Ringkasan belum tersedia.', 300) }}</p>
-                        <p class="font-body text-body-sm text-on-surface-dark-muted">{{ $featuredMain->penulis_nama ?: 'Redaksi GMNI' }}</p>
                     </div>
 
-                    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm rounded-md bg-brand p-gutter-sm text-on-primary-fixed">
-                        <div class="flex flex-col gap-gutter-xs">
-                            <dt class="font-body text-body-sm">Halaman</dt>
-                            <dd class="font-label text-label-md tabular-nums">{{ $featuredMain->jumlahHalamanLabel() }}</dd>
-                        </div>
-                        <div class="flex flex-col gap-gutter-xs">
-                            <dt class="font-body text-body-sm">Format</dt>
-                            <dd class="font-label text-label-md">{{ $featuredMain->formatBerkasLabel() }}</dd>
-                        </div>
-                        <div class="flex flex-col gap-gutter-xs">
-                            <dt class="font-body text-body-sm">Ukuran</dt>
-                            <dd class="font-label text-label-md tabular-nums">{{ $featuredMain->ukuranFileLabel() }}</dd>
-                        </div>
-                        <div class="flex flex-col gap-gutter-xs">
-                            <dt class="font-body text-body-sm">Terbit</dt>
-                            <dd class="font-label text-label-md tabular-nums">{{ $featuredMain->published_at?->format('M Y') ?: '-' }}</dd>
-                        </div>
-                    </dl>
+                    <div>
+                        @if ($featuredDokumen)
+                            <a href="{{ $featuredDokumen }}" target="_blank" rel="noopener noreferrer" aria-label="Baca {{ $featuredMain->judul }}" class="inline-flex items-center justify-center min-h-11 rounded bg-brand px-gutter-md font-label text-label-md text-on-primary-fixed hover:bg-brand-dark transition-colors duration-state-change">Baca sekarang</a>
+                        @else
+                            <p class="font-body text-body-sm text-on-surface-dark-muted">Dokumen belum tersedia.</p>
+                        @endif
+                    </div>
                 </div>
             </article>
 
@@ -82,24 +60,14 @@
                                     class="col-span-5 sm:col-span-4 h-28 w-full object-cover rounded"
                                 >
                                 <div class="col-span-7 sm:col-span-8 flex flex-col gap-gutter-xs">
-                                    <p class="font-body text-body-sm text-on-surface-dark-muted">{{ $item->kategori?->nama ?: 'Tanpa kategori' }}</p>
                                     <h3 class="font-label text-label-lg text-on-surface-dark">{{ $item->judul }}</h3>
                                     <p class="font-body text-body-sm text-on-surface-dark-muted">{{ \Illuminate\Support\Str::limit($item->abstrak ?: 'Ringkasan belum tersedia.', 100) }}</p>
                                 </div>
                             </div>
 
-                            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                                <p class="font-body text-body-sm text-on-surface-dark-muted tabular-nums">
-                                    {{ $item->jumlahHalamanLabel() }}
-                                    <span aria-hidden="true">|</span>
-                                    {{ $item->ukuranFileLabel() }}
-                                </p>
-
+                            <div>
                                 @if ($dokumenUrl)
-                                    <div class="flex items-center gap-gutter-xs">
-                                        <a href="{{ $dokumenUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Baca {{ $item->judul }}" class="inline-flex items-center justify-center min-h-11 rounded bg-brand px-gutter-sm font-label text-label-md text-on-primary-fixed hover:bg-brand-dark transition-colors duration-state-change">Baca</a>
-                                        <a href="{{ $dokumenUrl }}" download aria-label="Unduh {{ $item->judul }}" class="inline-flex items-center justify-center min-h-11 rounded border border-outline-dark px-gutter-sm font-label text-label-md text-on-surface-dark hover:bg-ink-soft transition-colors duration-state-change">Unduh</a>
-                                    </div>
+                                    <a href="{{ $dokumenUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Baca {{ $item->judul }}" class="inline-flex items-center justify-center min-h-11 rounded bg-brand px-gutter-sm font-label text-label-md text-on-primary-fixed hover:bg-brand-dark transition-colors duration-state-change">Baca sekarang</a>
                                 @else
                                     <p class="font-body text-body-sm text-on-surface-dark-muted">Dokumen belum tersedia.</p>
                                 @endif
@@ -112,7 +80,7 @@
     </section>
 @endif
 
-<section id="katalog" class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
+<section id="katalog" class="container max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-gutter-sm">
         <div class="flex flex-col gap-gutter-xs">
             <h2 class="font-headline text-headline-md text-on-surface">{{ $catalogHeading }}</h2>

@@ -58,7 +58,7 @@ class Dpk extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('logo')->singleFile();
+        $this->addMediaCollection('logo')->useDisk('public')->singleFile();
     }
 
     public function registerMediaConversions(?Media $media = null): void

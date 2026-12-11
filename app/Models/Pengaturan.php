@@ -29,6 +29,7 @@ class Pengaturan extends Model implements HasMedia
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('favicon')
+            ->useDisk('public')
             ->acceptsMimeTypes([
                 'image/x-icon',
                 'image/vnd.microsoft.icon',
@@ -37,8 +38,13 @@ class Pengaturan extends Model implements HasMedia
             ])
             ->singleFile();
 
-        $this->addMediaCollection('logo')->singleFile();
-        $this->addMediaCollection('logo_3d')->singleFile();
+        $this->addMediaCollection('logo')
+            ->useDisk('public')
+            ->singleFile();
+
+        $this->addMediaCollection('logo_3d')
+            ->useDisk('public')
+            ->singleFile();
     }
 
     public function registerMediaConversions(?Media $media = null): void

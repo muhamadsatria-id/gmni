@@ -5,68 +5,62 @@
     $category = $karya->kategori?->nama ?? 'Karya ilmiah';
     $excerpt = \Illuminate\Support\Str::limit(strip_tags($karya->abstrak ?: $karya->isi ?: ''), 180);
     $penulis = $karya->penulis_nama ?: $karya->user?->name;
-    $keywords = collect(preg_split('/[,;]+/', (string) $karya->kata_kunci, -1, PREG_SPLIT_NO_EMPTY))
-        ->map(fn (string $keyword) => trim($keyword))
-        ->filter()
-        ->take(3);
 @endphp
 
 <article
     id="karya-{{ $karya->id }}"
-    {{ $attributes->merge(['class' => 'bg-surface border border-line rounded-lg overflow-hidden grid grid-cols-1 sm:grid-cols-12 h-full scroll-mt-24']) }}
+    {{ $attributes->merge(['class' => 'group relative bg-surface border border-line hover:border-primary/50 rounded-xl p-gutter-md flex flex-col gap-gutter-sm h-full scroll-mt-24 shadow-xs hover:shadow-md transition-all duration-state-change overflow-hidden']) }}
 >
-    <img
-        src="{{ $karya->coverUrl() }}"
-        alt="Sampul karya {{ $karya->judul }}"
-        width="640"
-        height="800"
-        loading="lazy"
-        decoding="async"
-        class="sm:col-span-4 w-full h-56 sm:h-full object-cover bg-surface-container"
-    >
+    {{-- Aksen garis tipis di atas kartu --}}
+    <div class="h-1 w-full rounded-full bg-gradient-to-r from-primary via-primary-hover to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-state-change" aria-hidden="true"></div>
 
-    <div class="sm:col-span-8 p-gutter-md flex flex-col gap-gutter-sm min-w-0">
-        <div class="flex flex-wrap items-center gap-gutter-xs font-label text-label-sm text-on-surface-muted">
-            <span class="text-primary">{{ $category }}</span>
-            @if ($publishedAt)
-                <span aria-hidden="true">·</span>
-                <time datetime="{{ $karya->published_at->toIso8601String() }}">{{ $publishedAt->translatedFormat('j F Y') }}</time>
-            @endif
-        </div>
+    {{-- Badge Kategori & Tanggal --}}
+    <div class="flex flex-wrap items-center justify-between gap-gutter-xs font-label text-label-sm text-on-surface-muted">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-medium">
+            {{ $category }}
+        </span>
+        @if ($publishedAt)
+            <time datetime="{{ $karya->published_at->toIso8601String() }}" class="tabular-nums text-xs">
+                {{ $publishedAt->translatedFormat('j F Y') }}
+            </time>
+        @endif
+    </div>
 
-        <h3 class="font-title text-title-md sm:text-title-lg text-on-surface text-balance line-clamp-3">
-            @if ($href)
-                <a href="{{ $href }}" class="hover:text-primary transition-colors duration-state-change">{{ $karya->judul }}</a>
-            @else
+    {{-- Judul Karya --}}
+    <h3 class="font-title text-title-md sm:text-title-lg text-on-surface text-balance leading-snug line-clamp-3">
+        @if ($href)
+            <a href="{{ $href }}" class="hover:text-primary transition-colors duration-state-change">
                 {{ $karya->judul }}
-            @endif
-        </h3>
+            </a>
+        @else
+            {{ $karya->judul }}
+        @endif
+    </h3>
 
+    {{-- Cuplikan Abstrak dengan Aksen Garis Kiri --}}
+    <p class="font-body text-body-sm text-on-surface-muted line-clamp-4 border-l-2 border-primary/30 pl-gutter-sm leading-relaxed">
+        {{ $excerpt !== '' ? $excerpt : 'Abstrak belum tersedia.' }}
+    </p>
+
+    {{-- Info Penulis & Aksi Baca di Bagian Bawah --}}
+    <div class="mt-auto pt-gutter-sm border-t border-line/70 flex flex-col gap-gutter-xs">
         @if ($penulis)
-            <p class="font-body text-body-sm text-on-surface-muted">
-                Penulis: <span class="text-on-surface">{{ $penulis }}</span>
+            <p class="font-body text-label-sm text-on-surface-muted flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base text-primary/80" aria-hidden="true">person</span>
+                <span>Penulis: <strong class="font-medium text-on-surface">{{ $penulis }}</strong></span>
             </p>
         @endif
 
-        <p class="font-body text-body-sm text-on-surface-muted line-clamp-4">
-            {{ $excerpt !== '' ? $excerpt : 'Abstrak belum tersedia.' }}
-        </p>
-
-        <div class="mt-auto flex flex-col gap-gutter-sm pt-gutter-xs">
-            @if ($keywords->isNotEmpty())
-                <div class="flex flex-wrap gap-gutter-xs" aria-label="Kata kunci">
-                    @foreach ($keywords as $keyword)
-                        <span class="inline-flex items-center rounded bg-surface-container px-gutter-xs py-1 font-body text-body-sm text-on-surface-muted">{{ $keyword }}</span>
-                    @endforeach
-                </div>
-            @endif
-
-            @if ($href)
-                <a href="{{ $href }}" class="inline-flex min-h-11 items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change">
-                    <span>Baca karya</span>
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        @if ($href)
+            <div class="pt-1">
+                <a
+                    href="{{ $href }}"
+                    class="inline-flex min-h-10 items-center gap-1.5 font-label text-label-md text-primary hover:text-primary-hover font-medium transition-colors duration-state-change"
+                >
+                    <span>Baca selengkapnya</span>
+                    <span class="material-symbols-outlined text-base transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
                 </a>
-            @endif
-        </div>
+            </div>
+        @endif
     </div>
 </article>

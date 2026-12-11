@@ -5,22 +5,22 @@
     $angleStep = $dpkCount > 0 ? 360 / $dpkCount : 40;
 @endphp
 
-<section id="struktural" class="max-w-6xl mx-auto px-gutter-lg py-section scroll-mt-24 overflow-hidden">
+<section id="struktural" class="container dpk-section max-w-6xl mx-auto px-gutter-lg py-section scroll-mt-24 overflow-hidden">
     @if ($dpkList->isNotEmpty())
         <div class="dpk-orbit-wrapper" aria-label="Daftar DPK GMNI Se-Sukabumi Raya">
             <div class="dpk-orbit-container">
                 {{-- Teks Tengah --}}
-                <div class="dpk-orbit-center text-center z-10 flex flex-col items-center gap-gutter-xs">
-                    <p class="font-headline text-headline-md text-on-surface">DPK GMNI</p>
-                    <h2 class="font-headline text-headline-md text-on-surface">Se-Sukabumi Raya</h2>
-                    @if ($struktural->isNotEmpty())
+                <div class=" text-center z-10 flex flex-col items-center gap-gutter-xs">
+                    <p class=" font-headline text-headline-xl text-on-surface">DPK GMNI</p>
+                    <h2 class=" font-headline text-headline-xl text-on-surface">Se-Sukabumi <span class="text-primary-hover">Raya</span></h2>
+                    <!-- @if ($struktural->isNotEmpty())
                         <p class="font-body text-body-sm text-on-surface-muted">
                             {{ $struktural->count() }} pengurus tercatat
                             @if ($struktural->take(3)->isNotEmpty())
                                 <span aria-hidden="true">|</span> {{ $struktural->take(3)->pluck('jabatan')->join(', ') }}
                             @endif
                         </p>
-                    @endif
+                    @endif -->
                 </div>
 
                 {{-- Lintasan Orbit --}}
@@ -35,7 +35,7 @@
                                 title="{{ $dpk->nama }}"
                                 class="dpk-orbit-node group flex flex-col items-center gap-1.5 text-center"
                             >
-                                <span class="dpk-logo-wrap w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-line bg-surface-container flex items-center justify-center p-2.5 overflow-hidden shadow-sm transition-colors duration-state-change">
+                                <span class=" w-20 h-20 sm:w-20 sm:h-20 rounded-full flex items-center justify-center  duration-state-change">
                                     <img
                                         src="{{ $dpk->logoUrl() }}"
                                         alt="Logo {{ $dpk->nama }}"
@@ -43,12 +43,12 @@
                                         height="80"
                                         loading="lazy"
                                         decoding="async"
-                                        class="w-full h-full object-contain"
+                                        class="dpk-dot-logo w-full h-full object-contain rounded rounded-full transition-transform duration-state-change group-hover:scale-110 group-focus-visible:scale-110"
                                     >
                                 </span>
-                                <span class="font-label text-label-sm text-on-surface line-clamp-1 max-w-[110px]">
+                                <!-- <span class="font-label text-label-sm text-on-surface line-clamp-1 max-w-[110px]">
                                     {{ $dpk->nama }}
-                                </span>
+                                </span> -->
                             </a>
                         </div>
                     @endforeach
@@ -61,16 +61,16 @@
         </div>
     @else
         <div class="flex flex-col items-center gap-gutter-xs text-center">
-            <p class="font-headline text-headline-md text-on-surface">DPK GMNI</p>
-            <h2 class="font-headline text-headline-md text-on-surface">Se-Sukabumi Raya</h2>
-            @if ($struktural->isNotEmpty())
+            <p class="dpk-title font-headline text-headline-xs text-on-surface">DPK GMNI</p>
+            <h2 class="dpk-title font-headline text-headline-xs text-on-surface">Se-Sukabumi Raya</h2>
+            <!-- @if ($struktural->isNotEmpty())
                 <p class="font-body text-body-sm text-on-surface-muted">
                     {{ $struktural->count() }} pengurus tercatat
                     @if ($struktural->take(3)->isNotEmpty())
                         <span aria-hidden="true">|</span> {{ $struktural->take(3)->pluck('jabatan')->join(', ') }}
                     @endif
                 </p>
-            @endif
+            @endif -->
             <p class="mt-gutter-sm font-body text-body-sm text-on-surface-muted">Belum ada data DPK aktif.</p>
         </div>
     @endif
@@ -89,8 +89,8 @@
             .dpk-orbit-container {
                 position: relative;
                 width: 100%;
-                max-width: 720px;
-                height: 460px;
+                max-width: 920px;
+                height: 500px;
                 display: flex;
                 justify-content: center;
                 align-items: center;
@@ -113,7 +113,7 @@
 
             .dpk-orbit-item {
                 position: absolute;
-                --radius-x: 290px;
+                --radius-x: 380px;
                 animation: dpk-orbit-spin 26s linear infinite;
                 will-change: transform;
             }
@@ -153,11 +153,11 @@
 
             @media (max-width: 767px) {
                 .dpk-orbit-container {
-                    height: 360px;
+                    height: 380px;
                 }
 
                 .dpk-orbit-item {
-                    --radius-x: 135px;
+                    --radius-x: 150px;
                 }
 
                 .dpk-orbit-center {

@@ -7,7 +7,7 @@
     <div id="detail-karya">
         @include('partials.detail-karya.hero')
 
-        <section class="max-w-6xl mx-auto px-gutter-lg pb-section">
+        <section class="container max-w-6xl mx-auto px-gutter-lg pb-section">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
                 @include('partials.detail-karya.isi')
                 @include('partials.detail-karya.bar-kanan')

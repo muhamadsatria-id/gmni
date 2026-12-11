@@ -1,4 +1,4 @@
-<section id="trisila" class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
+<section id="trisila" class="container max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
     <div class="flex flex-col items-center text-center gap-gutter-xs">
         <p class="font-label text-label-md text-primary">Asas perjuangan</p>
         <h2 class="font-headline text-headline-md text-on-surface">Trisila Marhaenisme</h2>

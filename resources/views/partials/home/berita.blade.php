@@ -1,82 +1,130 @@
 @php
     $berita = $berita ?? collect();
     $featured = $berita->first();
-    $secondary = $berita->slice(1, 2);
+    $secondary = $berita->slice(1, 2)->values();
     $fallbackImage = asset('images/home-berita.jpg');
 @endphp
 
-<section id="berita" class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
-    <div class="flex flex-col gap-gutter-xs">
-        <h2 class="font-headline text-headline-md text-on-surface">Berita</h2>
-        <p class="font-body text-body-sm text-on-surface-muted">
+<section id="berita" class="container max-w-6xl mx-auto px-gutter-lg py-12 lg:py-16 flex flex-col gap-8 scroll-mt-24">
+    {{-- Header Section --}}
+    <div class="flex flex-col gap-2">
+        <h2 class="section-title font-headline text-headline-md text-on-surface">
+            Berita &amp; Isu Terkini
+        </h2>
+        <p class="text-sm sm:text-base text-neutral-600 max-w-2xl">
             Kabar terkini kegiatan organisasi, siaran pers resmi, dan dinamika gerakan kader GMNI se-Sukabumi Raya.
         </p>
     </div>
 
     @if ($featured)
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-            <article id="berita-{{ $featured->id }}" class="lg:col-span-7 flex flex-col gap-gutter-md scroll-mt-24">
-                <img
-                    src="{{ $featured->getFirstMediaUrl('thumbnail') ?: $featured->getFirstMediaUrl('gambar') ?: $fallbackImage }}"
-                    alt="{{ $featured->judul }}"
-                    class="w-full h-72 object-cover rounded-lg"
-                    loading="lazy"
-                    decoding="async"
+        {{-- Grid 3 Kolom: 1 Card Besar di Kiri (col-span-2) & 2 Card Sejajar di Kanan --}}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            {{-- Kolom Kiri: 1 Card Utama Besar --}}
+            <article id="berita-{{ $featured->id }}" class="lg:col-span-2 scroll-mt-24">
+                <a
+                    href="{{ route('berita.show', $featured->slug) }}"
+                    class="group relative block w-full h-full min-h-[340px] sm:min-h-[420px] lg:min-h-[480px] rounded-2xl overflow-hidden bg-neutral-900 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                 >
-                <div class="flex flex-col gap-gutter-xs">
-                    <span class="font-label text-label-sm text-on-surface-muted">
-                        {{ $featured->kategori?->nama ?? 'Berita' }}
-                        @if ($featured->published_at)
-                            <span aria-hidden="true">•</span> {{ $featured->published_at->locale('id')->translatedFormat('j F Y') }}
-                        @endif
-                    </span>
-                    <h3 class="font-title text-title-md text-on-surface text-balance">
-                        {{ $featured->judul }}
-                    </h3>
-                </div>
-                <p class="font-body text-body-sm text-on-surface-muted text-pretty">
-                    {{ \Illuminate\Support\Str::limit(strip_tags($featured->isi ?? ''), 220) }}
-                </p>
-                <div>
-                    <a href="{{ route('berita.show', $featured->slug) }}" class="inline-flex items-center gap-gutter-xs text-on-surface hover:text-primary transition-colors duration-state-change">
-                        <span class="font-label text-label-md">Lihat Selengkapnya</span>
-                        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
-                    </a>
-                </div>
+                    {{-- Gambar Full Card --}}
+                    <img
+                        src="{{ $featured->getFirstMediaUrl('thumbnail') ?: $featured->getFirstMediaUrl('gambar') ?: $fallbackImage }}"
+                        alt="{{ $featured->judul }}"
+                        width="1200"
+                        height="675"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    {{-- Overlay Gelap & Detail Konten (Muncul saat Hover / Focus) --}}
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/15 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 sm:p-8">
+                        <div class="translate-y-3 group-hover:translate-y-0 group-focus-visible:translate-y-0 transition-transform duration-300 flex flex-col gap-2.5 text-white">
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-neutral-300">
+                                <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-semibold">
+                                    {{ $featured->kategori?->nama ?? 'Berita' }}
+                                </span>
+                                @if ($featured->published_at)
+                                    <span aria-hidden="true">•</span>
+                                    <span>{{ $featured->published_at->locale('id')->translatedFormat('j F Y') }}</span>
+                                @endif
+                            </div>
+
+                            <h3 class="text-xl sm:text-2xl font-bold leading-snug text-white line-clamp-2">
+                                {{ \Illuminate\Support\Str::limit(strip_tags($featured->judul ?? ''), 50) }}
+                            </h3>
+
+                            <p class="text-sm text-neutral-200 leading-relaxed line-clamp-3">
+                                {{ \Illuminate\Support\Str::limit(strip_tags($featured->isi ?? ''), 100) }}
+                            </p>
+
+                            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary mt-1">
+                                <span>Lihat Selengkapnya</span>
+                                <span class="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                            </span>
+                        </div>
+                    </div>
+                </a>
             </article>
 
-            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            {{-- Kolom Kanan: 2 Card Sekunder Sejajar Vertikal --}}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 gap-6">
                 @forelse ($secondary as $item)
-                    <article id="berita-{{ $item->id }}" class="bg-surface-container text-on-surface-container rounded-md p-gutter-md grid grid-cols-12 gap-gutter-md items-center scroll-mt-24">
-                        <img
-                            src="{{ $item->getFirstMediaUrl('thumbnail') ?: $item->getFirstMediaUrl('gambar') ?: $fallbackImage }}"
-                            alt="{{ $item->judul }}"
-                            class="col-span-5 w-full h-36 object-cover rounded"
-                            loading="lazy"
-                            decoding="async"
+                    <article id="berita-{{ $item->id }}" class="scroll-mt-24">
+                        <a
+                            href="{{ route('berita.show', $item->slug) }}"
+                            class="group relative block w-full h-full min-h-[220px] lg:min-h-0 rounded-2xl overflow-hidden bg-neutral-900 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                         >
-                        <div class="col-span-7 flex flex-col gap-gutter-xs">
-                            <h3 class="font-title text-label-md text-on-surface">
-                                {{ $item->judul }}
-                            </h3>
-                            <p class="font-body text-body-sm text-on-surface-muted">
-                                {{ \Illuminate\Support\Str::limit(strip_tags($item->isi ?? ''), 120) }}
-                            </p>
-                            <a href="{{ route('berita.show', $item->slug) }}" class="inline-flex items-center gap-gutter-xs text-on-surface hover:text-primary transition-colors duration-state-change mt-gutter-xs">
-                                <span class="font-label text-label-sm">Lihat Selengkapnya</span>
-                                <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
-                            </a>
-                        </div>
+                            {{-- Gambar Full Card --}}
+                            <img
+                                src="{{ $item->getFirstMediaUrl('thumbnail') ?: $item->getFirstMediaUrl('gambar') ?: $fallbackImage }}"
+                                alt="{{ $item->judul }}"
+                                width="600"
+                                height="400"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                loading="lazy"
+                                decoding="async"
+                            >
+
+                            {{-- Overlay Gelap & Detail Konten (Muncul saat Hover / Focus) --}}
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/15 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                                <div class="translate-y-2.5 group-hover:translate-y-0 group-focus-visible:translate-y-0 transition-transform duration-300 flex flex-col gap-1.5 text-white">
+                                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-neutral-300">
+                                        <span class="px-2 py-0.5 rounded-full bg-red-600 text-white font-semibold">
+                                            {{ $item->kategori?->nama ?? 'Berita' }}
+                                        </span>
+                                        @if ($item->published_at)
+                                            <span aria-hidden="true">•</span>
+                                            <span>{{ $item->published_at->locale('id')->translatedFormat('j F Y') }}</span>
+                                        @endif
+                                    </div>
+
+                                    <h3 class="text-base font-bold leading-snug text-white line-clamp-2">
+                                        {{ \Illuminate\Support\Str::limit(strip_tags($item->judul ?? ''), 35) }}
+                                    </h3>
+
+                                    <p class="text-xs text-neutral-200 leading-relaxed line-clamp-2">
+                                        {{ \Illuminate\Support\Str::limit(strip_tags($item->isi ?? ''), 50) }}
+                                    </p>
+
+                                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-primary mt-0.5">
+                                        <span>Lihat Selengkapnya</span>
+                                        <span class="material-symbols-outlined text-sm transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
                     </article>
                 @empty
-                    <p class="font-body text-body-sm text-on-surface-muted">Belum ada berita lain yang dipublikasikan.</p>
+                    <div class="lg:row-span-2 rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-6 flex items-center justify-center text-center">
+                        <p class="text-sm text-neutral-500">Belum ada berita lain yang dipublikasikan.</p>
+                    </div>
                 @endforelse
             </div>
         </div>
     @else
-        <div class="border border-outline rounded-lg p-gutter-xl text-center">
-            <p class="font-title text-title-md text-on-surface">Belum ada berita yang dipublikasikan.</p>
-            <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">Berita akan tampil di sini setelah tersedia di panel admin.</p>
+        <div class="border border-neutral-200 bg-neutral-50 rounded-2xl p-10 text-center">
+            <p class="text-base font-semibold text-neutral-900">Belum ada berita yang dipublikasikan.</p>
+            <p class="text-sm text-neutral-500 mt-1">Berita akan tampil di sini setelah tersedia di panel admin.</p>
         </div>
     @endif
 </section>

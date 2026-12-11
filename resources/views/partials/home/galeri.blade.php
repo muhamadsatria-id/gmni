@@ -8,16 +8,16 @@
     })->values();
 @endphp
 
-<section id="galeri" class="w-full py-section flex flex-col items-center gap-gutter-xl overflow-hidden scroll-mt-24">
-    <div class="max-w-6xl mx-auto px-gutter-lg w-full flex flex-col items-center text-center gap-gutter-xs">
-        <h2 class="font-headline text-headline-md text-on-surface text-balance">Jejak Visual Organisasi</h2>
-        <p class="font-body text-body-sm text-on-surface-muted">Dokumentasi kegiatan dan arsip visual GMNI Sukabumi Raya.</p>
+<section id="galeri" class="jejak w-full py-section flex flex-col items-center gap-gutter-xl overflow-hidden scroll-mt-24">
+    <div class="container max-w-6xl mx-auto px-gutter-lg w-full flex flex-col items-center text-center gap-gutter-xs">
+        <h2 class="section-title font-headline text-headline-md text-on-surface text-balance">Jejak Visual Organisasi</h2>
+        <p class="section-desc font-body text-body-sm text-on-surface-muted">Dokumentasi kegiatan dan arsip visual GMNI Sukabumi Raya.</p>
     </div>
 
     @if ($galeri->isNotEmpty())
         <div
             id="tgh94xHero"
-            class="tgh94x-hero"
+            class="tgh94x-hero jejak-tilted"
             data-tgh94x-hero
             data-tgh94x-items='@json($galeriItems)'
             data-speed="4"
@@ -36,7 +36,7 @@
             <span class="font-label text-label-md">Selengkapnya</span>
         </a>
     @else
-        <div class="max-w-6xl mx-auto px-gutter-lg w-full">
+        <div class="container max-w-6xl mx-auto px-gutter-lg w-full">
             <div class="border border-outline rounded-lg p-gutter-xl text-center">
                 <p class="font-title text-title-md text-on-surface">Belum ada foto galeri.</p>
                 <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">Dokumentasi kegiatan akan tampil di sini setelah tersedia di panel admin.</p>
@@ -52,7 +52,6 @@
                 --tgh94x-bg-surface: var(--color-surface, #ffffff);
                 --tgh94x-bg-muted: var(--color-surface-container, #f3f4f6);
                 position: relative;
-                height: 520px;
                 width: 100%;
                 overflow: hidden;
                 background-color: var(--tgh94x-bg-surface);
@@ -108,12 +107,6 @@
                 object-fit: cover;
                 user-select: none;
                 -webkit-user-drag: none;
-            }
-
-            @media (max-width: 640px) {
-                .tgh94x-hero {
-                    height: 380px;
-                }
             }
 
             @media (prefers-reduced-motion: reduce) {

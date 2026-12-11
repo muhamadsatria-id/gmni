@@ -18,7 +18,7 @@
     };
 @endphp
 
-<section id="struktural" class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl">
+<section id="struktural" class="container max-w-6xl mx-auto px-gutter-lg py-gutter-xl">
     <div class="bg-surface-dark text-on-surface-dark rounded-lg p-gutter-xl lg:p-section flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-lg lg:flex-row lg:items-start lg:justify-between">
             <div class="flex flex-col gap-gutter-sm max-w-2xl">

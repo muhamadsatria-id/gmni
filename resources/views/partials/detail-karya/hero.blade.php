@@ -12,7 +12,7 @@
 @endphp
 
 @if ($karya)
-    <section class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-gutter-lg">
+    <section class="container max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-gutter-lg">
         <div class="flex flex-col gap-gutter-lg">
             <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted">
                 <a href="{{ route('home') }}" class="hover:text-on-surface transition-colors duration-state-change">Beranda</a>

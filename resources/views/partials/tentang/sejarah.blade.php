@@ -3,7 +3,7 @@
     $siteName = $pengaturan?->nama_situs ?? 'DPC GMNI Sukabumi Raya';
 @endphp
 
-<section id="sejarah" class="max-w-6xl mx-auto px-gutter-lg py-gutter-md scroll-mt-24">
+<section id="sejarah" class="container max-w-6xl mx-auto px-gutter-lg py-gutter-md scroll-mt-24">
     <div class="bg-surface-dark text-on-surface-dark rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
         <div class="flex flex-col gap-gutter-xs max-w-3xl">
             <p class="font-label text-label-md text-on-surface-dark-muted">Sejarah</p>

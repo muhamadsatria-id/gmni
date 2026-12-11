@@ -4,7 +4,7 @@
     $siteName = $pengaturan?->nama_situs ?? 'DPC GMNI Sukabumi Raya';
 @endphp
 
-<section id="sebaran" class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
+<section id="sebaran" class="container max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
             <p class="font-label text-label-md text-primary">Sebaran GMNI</p>
@@ -46,7 +46,7 @@
     </div>
 </section>
 
-<section id="gabung" class="max-w-6xl mx-auto px-gutter-lg pt-gutter-md pb-gutter-xl scroll-mt-24">
+<section id="gabung" class="container max-w-6xl mx-auto px-gutter-lg pt-gutter-md pb-gutter-xl scroll-mt-24">
     <div class="bg-surface-dark text-on-surface-dark rounded-lg p-gutter-xl flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
         <div class="flex flex-col gap-gutter-sm max-w-2xl">
             <p class="font-label text-label-md text-on-surface-dark-muted">Bergabung</p>

@@ -3,7 +3,7 @@
     $statusLabels = $statusLabels ?? [];
 @endphp
 
-<section class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl">
+<section class="container max-w-6xl mx-auto px-gutter-lg py-gutter-xl">
     <div class="flex flex-col gap-gutter-lg">
         <div class="flex max-w-2xl flex-col gap-gutter-xs">
             <h2 class="font-headline text-headline-md text-on-surface">Roadmap Kalender Organisasi</h2>

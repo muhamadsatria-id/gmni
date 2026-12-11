@@ -8,7 +8,7 @@
     $resultCount = $hasFilters ? $filteredTotal : $totalPublished;
 @endphp
 
-<section class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-gutter-md">
+<section class="container max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-gutter-md">
     <div class="bg-surface-dark text-on-surface-dark rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:items-end">
             <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
@@ -31,7 +31,7 @@
             </div>
         </div>
 
-        <form method="GET" action="{{ route('berita.index') }}" class="bg-brand text-on-primary-fixed rounded-md px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm sm:flex-row sm:items-center" role="search">
+        <form method="GET" action="{{ route('berita.index') }}" class="bg-white text-on-primary-fixed rounded-md px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm sm:flex-row sm:items-center" role="search">
             @if ($kategoriSlug !== '')
                 <input type="hidden" name="kategori" value="{{ $kategoriSlug }}">
             @endif

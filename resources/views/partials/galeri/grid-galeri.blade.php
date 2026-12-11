@@ -23,7 +23,7 @@
     $galeriTotal = $galeri?->total() ?? 0;
 @endphp
 
-<section id="arsip-galeri" class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
+<section id="arsip-galeri" class="container max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-gutter-sm">
         <div class="flex flex-col gap-gutter-xs">
             <h2 class="font-headline text-headline-md text-on-surface">{{ $listHeading }}</h2>
@@ -36,7 +36,7 @@
     </div>
 
     @if ($galeri?->isNotEmpty())
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-gutter-sm">
             @foreach ($galeri as $item)
                 <x-card-galeri :galeri="$item" />
             @endforeach

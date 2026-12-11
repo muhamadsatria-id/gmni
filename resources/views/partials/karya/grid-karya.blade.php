@@ -41,7 +41,7 @@
 @endphp
 
 @if ($featured)
-    <section id="karya-unggulan" class="max-w-6xl mx-auto px-gutter-lg py-gutter-md scroll-mt-24">
+    <section id="karya-unggulan" class="container max-w-6xl mx-auto px-gutter-lg py-gutter-md scroll-mt-24">
         <div class="mb-gutter-lg flex flex-col gap-gutter-xs">
             <p class="font-label text-label-md text-primary">Sorotan</p>
             <h2 class="font-headline text-headline-md text-on-surface">Karya pilihan</h2>
@@ -101,7 +101,7 @@
     </section>
 @endif
 
-<section id="daftar-karya" class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
+<section id="daftar-karya" class="container max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-gutter-sm">
         <div class="flex flex-col gap-gutter-xs">
             <h2 class="font-headline text-headline-md text-on-surface">{{ $listHeading }}</h2>
