@@ -6,6 +6,7 @@
     $siteName = $pengaturan?->nama_situs ?? 'DPC GMNI Sukabumi Raya';
     $defaultDescription = $pengaturan?->tagline ?? 'Dewan Pimpinan Cabang Gerakan Mahasiswa Nasional Indonesia Sukabumi Raya.';
     $pageTitle = trim($__env->yieldContent('title', $siteName));
+    $pageTitle = \Illuminate\Support\Str::limit($pageTitle, 60, '');
     $pageDescription = trim($__env->yieldContent('description', $defaultDescription));
     $canonicalUrl = $metaCanonical ?? url()->current();
     $metaImageUrl = $metaImage ?? asset('images/gmni-crest.jpg');
